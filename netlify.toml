@@ -2,26 +2,5 @@
   publish = "public"
   functions = "netlify/functions"
 
-[[redirects]]
-  from = "/api/*"
-  to = "/.netlify/functions/api"
-  status = 200
-  force = true
 
-[[redirects]]
-  from = "/validation-key.txt"
-  to = "/.netlify/functions/api"
-  status = 200
-  force = true
 
-[[redirects]]
-  from = "/privacy"
-  to = "/.netlify/functions/api"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/"
-  to = "/.netlify/functions/api"
-  status = 200
-  force = true
