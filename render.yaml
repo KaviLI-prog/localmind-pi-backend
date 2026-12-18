@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: localmind-pi
+    runtime: python
+    plan: free
+    buildCommand: "true"
+    startCommand: "python3 backend.py"
+    healthCheckPath: /api/health
+    envVars:
+      - key: PI_API_KEY
+        sync: false
+      - key: PI_VALIDATION_KEY
+        sync: false
