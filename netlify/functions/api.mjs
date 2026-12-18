@@ -31,4 +31,5 @@ export default async (req) => {
   if(u.pathname==="/") return new Response("<!doctype html><meta charset=utf-8><title>LocalMind</title><h1>LocalMind backend</h1>",{headers:{"Content-Type":"text/html",...CORS}});
   return J({error:"not found"},404);
 };
-export const config = { path: ["/api/*", "/validation-key.txt", "/privacy", "/"] };
+
+export const config = { path: ["/api/*", "/validation-key.txt", "/privacy"] };
