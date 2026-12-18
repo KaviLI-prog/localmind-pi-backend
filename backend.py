@@ -15,7 +15,10 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 PI_API = os.environ.get("PI_API_BASE", "https://api.minepi.com").rstrip("/")
 HERE = os.path.dirname(os.path.abspath(__file__))
-INDEX = open(os.path.join(HERE, "index.html"), encoding="utf-8").read()
+try:
+    INDEX = open(os.path.join(HERE, "index.html"), encoding="utf-8").read()
+except OSError:
+    INDEX = "<!doctype html><meta charset=utf-8><title>LocalMind</title><h1>LocalMind backend</h1><p>Health: /api/health</p>"
 PRIVACY = """<!doctype html><meta charset=utf-8><title>LocalMind Privacy Policy</title>
 <h1>LocalMind — Privacy Policy</h1>
 <p>LocalMind is a Pi Browser app. Document text you paste and AI Readiness
